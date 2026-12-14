@@ -1,6 +1,6 @@
 {
   "name": "@roman-semak/app-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Code shared by my web apps",
   "type": "module",
@@ -15,6 +15,14 @@
     "./mcp-auth": {
       "types": "./dist/mcp-auth.d.ts",
       "default": "./dist/mcp-auth.js"
+    },
+    "./push": {
+      "types": "./dist/push.d.ts",
+      "default": "./dist/push.js"
+    },
+    "./push-server": {
+      "types": "./dist/push-server.d.ts",
+      "default": "./dist/push-server.js"
     }
   },
   "scripts": {
@@ -24,7 +32,18 @@
   },
   "packageManager": "pnpm@10.33.0",
   "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/web-push": "^3.6.4",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "web-push": "^3.6.7"
+  },
+  "peerDependencies": {
+    "web-push": "^3.6.7"
+  },
+  "peerDependenciesMeta": {
+    "web-push": {
+      "optional": true
+    }
   }
 }

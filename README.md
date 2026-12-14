@@ -28,10 +28,26 @@ returns `null` for a bad token and throws when the auth server cannot answer.
 
 The app keeps the consent page, the tools, rate limiting and its own rules about who may connect.
 
+### `@roman-semak/app-core/push` (browser, service worker)
+
+| Export | Use |
+|---|---|
+| `pushSupport` | whether this browser can receive push, or must be installed first (iOS) |
+| `subscribePush` | this browser's subscription, made if there is none |
+| `urlBase64ToUint8Array` | the VAPID public key as bytes |
+
+### `@roman-semak/app-core/push-server`
+
+`vapidDetails()` reads `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT`;
+`webPushSender(vapid)` returns a sender that answers `'sent'`, `'gone'` (delete the row) or `'failed'` and never
+throws. The app installs `web-push` itself (an optional peer dependency).
+
+Where subscriptions are stored, who may subscribe, what is sent and the service worker stay in the app.
+
 ## Using it from an app
 
 ```sh
-pnpm add github:roman-semak/app-core#v0.1.0
+pnpm add github:roman-semak/app-core#v0.2.0
 ```
 
 ## Development
