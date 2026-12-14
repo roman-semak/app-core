@@ -1,0 +1,30 @@
+{
+  "name": "@roman-semak/app-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code shared by my web apps",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./mcp-auth": {
+      "types": "./dist/mcp-auth.d.ts",
+      "default": "./dist/mcp-auth.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
